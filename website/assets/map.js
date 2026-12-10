@@ -16,8 +16,9 @@
   }
   function fit(){
     const b=bounds(),p=mobile.matches?28:48;
-    camera.scale=Math.max(.2,Math.min((stage.clientWidth-p*2)/b.w,(stage.clientHeight-p*2)/b.h,1.15));
-    camera.x=(stage.clientWidth-b.w*camera.scale)/2-b.x*camera.scale;
+    const right=mobile.matches?stage.clientWidth-p:controls.getBoundingClientRect().left-16;
+    camera.scale=Math.max(.2,Math.min((right-p)/b.w,(stage.clientHeight-p*2)/b.h,1.15));
+    camera.x=(p+right-b.w*camera.scale)/2-b.x*camera.scale;
     camera.y=(stage.clientHeight-b.h*camera.scale)/2-b.y*camera.scale;
     if(!mobile.matches){
       const panel=document.querySelector('.map-panel').getBoundingClientRect();let shift=0;
@@ -26,8 +27,8 @@
         if(top<panel.bottom+12&&top+n.offsetHeight*camera.scale>panel.top-12&&left<panel.right+16&&left+n.offsetWidth*camera.scale>panel.left-12)shift=Math.max(shift,panel.right+16-left);
       }
       if(shift){
-        if(camera.x+(b.x+b.w)*camera.scale+shift<=stage.clientWidth-24)camera.x+=shift;
-        else {camera.scale=Math.max(.2,Math.min((stage.clientWidth-panel.right-40)/b.w,(stage.clientHeight-p*2)/b.h,1.15));camera.x=panel.right+16-b.x*camera.scale;camera.y=(stage.clientHeight-b.h*camera.scale)/2-b.y*camera.scale;}
+        if(camera.x+(b.x+b.w)*camera.scale+shift<=right)camera.x+=shift;
+        else {camera.scale=Math.min((right-panel.right-16)/b.w,(stage.clientHeight-p*2)/b.h,1.15);camera.x=panel.right+16-b.x*camera.scale;camera.y=(stage.clientHeight-b.h*camera.scale)/2-b.y*camera.scale;}
       }
     }
     paint();
