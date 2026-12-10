@@ -1,0 +1,97 @@
+\section{Теория}
+
+\begin{definition}
+\textbf{Определение.} Количество способов выбрать $k$ различных объектов из $n$ различных объектов называется числом \textbf{сочетаний} из $n$ по $k$.
+\end{definition}
+
+\begin{designation}
+\textbf{Обозначение.} Число сочетаний из $n$ по $k$ обозначается $C_n^k$ или $\displaystyle\binom{n}{k}$.
+\end{designation}
+
+\begin{theorem}[combinations-without-repetition/theory/1]\label{theorem-theory-1}
+\textbf{Теорема.} По-другому, $C_n^k$ — количество $k$-элементных подмножеств $n$-элементного множества.
+\end{theorem}
+
+\begin{proof}[combinations-without-repetition/theory/1]\label{proof-theory-1}
+Каждому выбору соответствует подмножество выбранных объектов. Обратно, каждое подмножество из $k$ элементов задаёт ровно один выбор.
+\end{proof}
+\begin{theorem}[combinations-without-repetition/theory/2]\label{theorem-theory-2}
+\textbf{Теорема.} При $0\leq k\leq n$ число сочетаний из $n$ по $k$ равно
+\[
+  C_n^k=\frac{n!}{k!\,(n-k)!}.
+\]
+\end{theorem}
+
+\begin{proof}[combinations-without-repetition/theory/2]\label{proof-theory-2}
+Расставим все $n$ объектов в ряд и выберем первые $k$. Один и тот же набор получится при любом порядке первых $k$ объектов и любом порядке остальных $n-k$. Поэтому каждый набор встречается в $k!(n-k)!$ из $n!$ перестановок. Деление даёт указанную формулу.
+\end{proof}
+
+\section{Задачи}
+
+\begin{task}[combinations-without-repetition/problems/1]\label{task-problems-1}
+\textbf{1.} Сколько слов можно составить перестановкой букв в слове «Когомология»?
+\end{task}
+
+\begin{task}[combinations-without-repetition/problems/2]\label{task-problems-2}
+\textbf{2.} В футбольной команде (11 человек) нужно выбрать капитана и его заместителя. Сколькими способами можно это сделать?
+\end{task}
+
+\begin{task}[combinations-without-repetition/problems/3]\label{task-problems-3}
+\textbf{3.} Боря, Дима и Володя сели играть в «очко». Колода содержит 36 карт.\\
+а) Сколькими способами им можно сдать по одной карте?\\
+б) По две карты?
+\end{task}
+
+\begin{task}[combinations-without-repetition/problems/4]\label{task-problems-4}
+\textbf{4.} Сколькими способами можно посадить $n$ школьников на $k$ мест, с учётом того, что мест не больше чем школьников?
+\end{task}
+
+\begin{task}[combinations-without-repetition/problems/5]\label{task-problems-5}
+\textbf{5.} Сколько есть способов выбрать $k$ школьников из $n$?
+\end{task}
+
+\begin{task}[combinations-without-repetition/problems/6]\label{task-problems-6}
+\textbf{6.} В алфавите всего $n$ букв, среди которых есть буква «Х». Случайным образом пишут слово длины $k>m$. Найдите вероятность того, что в этом слове будет ровно $m$ букв «Х».
+\end{task}
+
+\begin{task}[combinations-without-repetition/problems/7]\label{task-problems-7}
+\textbf{7.} Одно время была популярна лотерея «Честная игра». В билете лотереи имеется 20 закрытых букв, ровно 10 из них — буквы слова «АВТОМОБИЛЬ». Буквы разбросаны случайным образом. По правилам лотереи, если владелец билета, открыв ровно 10 букв, откроет все буквы слова «АВТОМОБИЛЬ», то он выигрывает машину. Какая вероятность выиграть автомобиль?
+\end{task}
+
+\section{Домашнее задание}
+
+\begin{task}[combinations-without-repetition/homework/1]\label{task-homework-1}
+\textbf{1.} (№ 166) Сравните числа:\\
+а) $C_5^2$ и $C_5^3$;\\
+б) $C_7^2$ и $C_7^5$;\\
+в)* $C_{21}^1$ и $C_{21}^{20}$;\\
+г)* $C_{12}^5$ и $C_{12}^7$.
+\end{task}
+
+\begin{task}[combinations-without-repetition/homework/2]\label{task-homework-2}
+\textbf{2.} (№ 167) Найдите значение:\\
+а) $C_4^0$;\\
+б) $C_5^5$;\\
+в) $C_{23}^0$;\\
+г) $C_{34}^{34}$;\\
+д) $C_{302}^0$;\\
+е) $C_{101}^{101}$.
+\end{task}
+
+\begin{task}[combinations-without-repetition/homework/3]\label{task-homework-3}
+\textbf{3.} (№ 173) Сколько существует способов составить двоичную последовательность из:\\
+а) 5 единиц и 4 нулей;\\
+б) 3 единиц и 7 нулей;\\
+в) 2 нулей и 8 единиц;\\
+г) 5 нулей и 5 единиц?
+\end{task}
+
+\begin{task}[combinations-without-repetition/homework/4]\label{task-homework-4}
+\textbf{4.} (№ 179) В группе пять человек: Ваня, Саша, Маша, Таня и Коля. По жребию двое из них выбраны дежурными. Найдите вероятность того, что это Ваня и Таня.
+\end{task}
+
+\begin{task}[combinations-without-repetition/homework/5]\label{task-homework-5}
+\textbf{5.} (№ 184) На книжной полке 6 романов и 4 повести, расположенные в случайном порядке. С полки сняли 7 первых попавшихся книг. Найдите вероятность того, что на полке остались:\\
+а) только повести;\\
+б) только романы.
+\end{task}

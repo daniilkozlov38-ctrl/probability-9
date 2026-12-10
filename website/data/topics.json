@@ -112,6 +112,14 @@
       "y": 1220,
       "tocTheory": "headings",
       "allowMissingSolutions": true
+    },
+    {
+      "id": "combinations-without-repetition",
+      "title": "Сочетания без повторений",
+      "order": 12,
+      "x": 1050,
+      "y": 1450,
+      "allowMissingSolutions": true
     }
   ],
   "edges": [
@@ -170,6 +178,12 @@
       "to": "arrangements",
       "fromPort": "right",
       "toPort": "left"
+    },
+    {
+      "fromPort": "bottom",
+      "toPort": "top",
+      "from": "arrangements",
+      "to": "combinations-without-repetition"
     }
   ]
 }

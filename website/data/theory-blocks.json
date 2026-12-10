@@ -487,5 +487,31 @@
         "heading": false
       }
     ]
+  },
+  {
+    "id": "combinations-without-repetition",
+    "title": "Сочетания без повторений",
+    "blocks": [
+      {
+        "id": "theory-block-1",
+        "label": "Определение",
+        "heading": false
+      },
+      {
+        "id": "theory-block-2",
+        "label": "Обозначение. — обозначение",
+        "heading": false
+      },
+      {
+        "id": "theorem-theory-1",
+        "label": "Теорема",
+        "heading": false
+      },
+      {
+        "id": "theorem-theory-2",
+        "label": "Теорема",
+        "heading": false
+      }
+    ]
   }
 ]
