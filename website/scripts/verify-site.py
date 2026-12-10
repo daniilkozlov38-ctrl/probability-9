@@ -2,8 +2,13 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
+import json
 from html_nodes import parse_fragment
 ROOT=Path(__file__).resolve().parents[1];DIST=ROOT/'dist'
+optional_solutions = {
+ topic['id'] for topic in json.loads((ROOT/'data/topics.json').read_text())['topics']
+ if topic.get('allowMissingSolutions') is True
+}
 class Page(HTMLParser):
  def __init__(self):super().__init__();self.ids=[];self.links=[]
  def handle_starttag(self,tag,attrs):
@@ -33,7 +38,8 @@ for path in DIST.rglob('*.html'):
  for n in root.walk():
   key=n.attrs.get('data-task') or n.attrs.get('data-claim')
   if key:
-   assert any(d.attrs.get('data-for')==key and d.attrs.get('data-kind')!='given' for d in details),(path,key)
+   if n.attrs.get('data-claim') or path.parent.name not in optional_solutions:
+    assert any(d.attrs.get('data-for')==key and d.attrs.get('data-kind')!='given' for d in details),(path,key)
    tasks+=bool(n.attrs.get('data-task'));claims+=bool(n.attrs.get('data-claim'))
  disclosures+=len(details)
 print(f'Passed: {checked} local links/anchors, {tasks} tasks, {claims} claims, {disclosures} closed disclosures.')

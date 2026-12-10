@@ -43,7 +43,7 @@ function render(template, values) {
   });
   return template === templates.base ? html.replace(/\b(href|src)="([^"]+\.(?:css|js))"/g, '$1="$2?v=' + assetVersion + '"') : html;
 }
-function validateLesson(html, context) {
+function validateLesson(html, context, allowMissingSolutions) {
   if (html.includes('\\centering')) throw new Error(`Leaked TeX directive: ${context}`);
   const tasks = [...html.matchAll(/\bdata-task="([^"]+)"/g)].map(match => match[1]);
   const claims = [...html.matchAll(/\bdata-claim="([^"]+)"/g)].map(match => match[1]);
@@ -52,7 +52,8 @@ function validateLesson(html, context) {
   if (statements.length !== tasks.length || theorems.length !== claims.length) throw new Error(`Invalid lesson structure: ${context}`);
   const disclosures = [...html.matchAll(/<details\b([^>]*)>/g)];
   const linked = new Set(disclosures.filter(match => !/\bdata-kind="given"/.test(match[1])).map(match => match[1].match(/\bdata-for="([^"]+)"/)?.[1]).filter(Boolean));
-  for (const key of [...tasks, ...claims]) if (!linked.has(key)) throw new Error(`Missing solution/proof: ${key}`);
+  const requiredDisclosures = allowMissingSolutions ? claims : [...tasks, ...claims];
+  for (const key of requiredDisclosures) if (!linked.has(key)) throw new Error(`Missing solution/proof: ${key}`);
   for (const match of disclosures) if (/\sopen(?:\s|=|$)/.test(match[1])) throw new Error(`Solution open by default: ${context}`);
 }
 const shared = {
@@ -87,7 +88,7 @@ for (const [index, topic] of topics.entries()) {
     try { content[key] = await readFile(key === 'theory' ? path.join(project, '.generated/theory', `${topic.id}.html`) : path.join(project, '.generated/content', topic.id, `${key}.html`), 'utf8'); }
     catch (error) { if (error.code !== 'ENOENT') throw error; content[key] = ''; }
     content[key] = content[key].replace('<div data-interactive="conditional-geometry"></div>', await readFile(path.join(project, 'templates/conditional-geometry.html'), 'utf8'));
-    validateLesson(content[key], `${topic.id}/${key}`);
+    validateLesson(content[key], `${topic.id}/${key}`, topic.allowMissingSolutions === true);
     let headingIndex = 0;
     content[key] = content[key].replace(/<h3>/g, () => `<h3 id="${key}-subtopic-${++headingIndex}">`);
   }

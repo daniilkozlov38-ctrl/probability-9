@@ -3,6 +3,7 @@
   "title": "Название нового урока",
   "status": "draft",
   "hasHomework": true,
+  "allowMissingSolutions": false,
   "solutions_reviewed": false,
   "forbidden_methods": [],
   "placement_note": null,

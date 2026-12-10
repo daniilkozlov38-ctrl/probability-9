@@ -12,7 +12,8 @@ def prepare(bundle,root=ROOT):
     meta=json.loads(inside(bundle/'lesson.json').read_text())
     if not isinstance(meta,dict):raise ValueError('lesson.json должен быть объектом')
     required={'id','title','status','hasHomework','solutions_reviewed','forbidden_methods','placement_note','unresolved_questions','source_notes'}
-    if set(meta)!=required:raise ValueError('Поля lesson.json должны совпадать с incoming/_template/lesson.json')
+    if not required <= meta.keys() or meta.keys() - required - {'allowMissingSolutions'}:
+        raise ValueError('Поля lesson.json должны соответствовать incoming/_template/lesson.json')
     slug=meta['id']
     if not isinstance(slug,str) or not re.fullmatch(r'[a-z][a-z0-9-]*',slug):raise ValueError('Некорректный id урока')
     if not isinstance(meta['title'],str) or not meta['title'].strip():raise ValueError('Нужно название урока')
@@ -20,7 +21,8 @@ def prepare(bundle,root=ROOT):
     for key in ['forbidden_methods','unresolved_questions','source_notes']:
         if not isinstance(meta[key],list) or not all(isinstance(x,str) for x in meta[key]):raise ValueError(key+' должен быть списком строк')
     if meta['placement_note'] is not None and not isinstance(meta['placement_note'],str):raise ValueError('placement_note: строка или null')
-    if meta['status']!='ready' or not meta['solutions_reviewed'] or meta['unresolved_questions']:raise ValueError('Комплект ещё не готов: нужны ready, проверенные решения и отсутствие нерешённых вопросов')
+    if meta['status']!='ready' or meta['unresolved_questions']:
+        raise ValueError('Комплект ещё не готов: нужны ready и отсутствие нерешённых вопросов')
     topics=json.loads((root/'data/topics.json').read_text())['topics']
     if any(t['id']==slug for t in topics) or (root/'lessons'/(slug+'.tex')).exists():raise ValueError('Урок уже существует; для исправлений редактируйте его исходник')
     source=inside(bundle/'lesson.tex').read_text()
@@ -34,11 +36,16 @@ def prepare(bundle,root=ROOT):
             if (root/'assets/figures'/image.name).exists():raise ValueError('Имя рисунка уже занято: '+image.name)
             images.append(image)
     supplied={p.name for p in images};used=set()
+    review_required = not meta.get('allowMissingSolutions', False)
     for html in sections.values():
         for n in parse_fragment(html).walk():
+            if n.tag == 'details' and n.has_class('solution'):
+                review_required = True
             if n.tag=='img':
                 name=Path(n.attrs['src']).name;used.add(name)
                 if name not in supplied and not (root/'assets/figures'/name).is_file():raise ValueError('Не найден рисунок '+name)
+    if review_required and not meta['solutions_reviewed']:
+        raise ValueError('Нужно подтвердить проверку решений и разборов')
     if supplied-used:raise ValueError('Неиспользуемые рисунки: '+', '.join(sorted(supplied-used)))
     return meta,source,images
 

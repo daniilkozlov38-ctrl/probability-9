@@ -435,5 +435,26 @@
         "heading": false
       }
     ]
+  },
+  {
+    "id": "factorial-and-permutations",
+    "title": "Факториал и перестановки",
+    "blocks": [
+      {
+        "id": "theory-block-1",
+        "label": "Четыре шара: …. … шаров: …",
+        "heading": false
+      },
+      {
+        "id": "theory-block-2",
+        "label": "факториалом — обозначение",
+        "heading": false
+      },
+      {
+        "id": "theory-block-3",
+        "label": "Перестановка",
+        "heading": false
+      }
+    ]
   }
 ]

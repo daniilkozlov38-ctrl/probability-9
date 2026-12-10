@@ -94,6 +94,15 @@
       "x": 160,
       "y": 1100,
       "tocTheory": "headings"
+    },
+    {
+      "id": "factorial-and-permutations",
+      "title": "Факториал и перестановки",
+      "order": 10,
+      "x": 610,
+      "y": 1220,
+      "tocTheory": "headings",
+      "allowMissingSolutions": true
     }
   ],
   "edges": [
@@ -140,6 +149,12 @@
       "toPort": "right",
       "from": "equally-likely-outcomes",
       "to": "negation-test"
+    },
+    {
+      "from": "combinatorics-rules",
+      "to": "factorial-and-permutations",
+      "fromPort": "right",
+      "toPort": "left"
     }
   ]
 }

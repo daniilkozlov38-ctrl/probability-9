@@ -25,6 +25,27 @@ class BundleTests(unittest.TestCase):
  def test_missing_solution_rejected(self):
   p=self.bundle/'lesson.tex';p.write_text(p.read_text().split(r'\begin{solution}')[0])
   with self.assertRaises(ValueError):API['prepare'](self.bundle,self.root)
+ def test_conditions_only_bundle_can_be_installed(self):
+  source=self.bundle/'lesson.tex'
+  source.write_text(source.read_text().split(r'\begin{solution}')[0])
+  self.meta.update(allowMissingSolutions=True,solutions_reviewed=False)
+  self.save()
+  API['install'](self.bundle,self.root)
+  self.assertEqual((self.root/'lessons/new-topic.tex').read_text(),source.read_text())
+  self.assertEqual((self.root/'data/topics.json').read_bytes(),self.before)
+ def test_included_solution_still_requires_review(self):
+  self.meta.update(allowMissingSolutions=True,solutions_reviewed=False)
+  self.save()
+  with self.assertRaisesRegex(ValueError,'Нужно подтвердить проверку'):
+   API['prepare'](self.bundle,self.root)
+ def test_theorem_still_requires_proof(self):
+  self.meta['allowMissingSolutions'] = True
+  self.save()
+  lesson = self.bundle / 'lesson.tex'
+  theorem = r'\begin{theorem}[new-topic/theory/1]\label{theorem-1}Теорема.\end{theorem}'
+  lesson.write_text(lesson.read_text().replace(r'\section{Теория}', '\\section{Теория}\n' + theorem))
+  with self.assertRaisesRegex(ValueError, 'new-topic/theory/1'):
+   API['prepare'](self.bundle, self.root)
  def test_escaping_input_symlink_rejected(self):
   (self.bundle/'lesson.tex').unlink();external=Path(self.tmp.name)/'outside.tex';external.write_text('Снаружи');(self.bundle/'lesson.tex').symlink_to(external)
   with self.assertRaises(ValueError):API['prepare'](self.bundle,self.root)

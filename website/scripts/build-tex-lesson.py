@@ -5,6 +5,9 @@ from latex_renderer import Renderer
 ROOT=Path(__file__).resolve().parents[1]
 
 def compile_lesson(source,topic):
+    allow_missing_solutions = topic.get('allowMissingSolutions', False)
+    if type(allow_missing_solutions) is not bool:
+        raise ValueError('allowMissingSolutions должно быть true/false')
     source=re.sub(r'(?<!\\)%[^\n]*','',source)
     sections=list(re.finditer(r'\\section\{(Теория|Задачи|Домашнее задание)\}',source))
     expected=['Теория']+([] if topic.get('hasProblems') is False else ['Задачи'])+([] if topic.get('hasHomework') is False else ['Домашнее задание'])
@@ -19,11 +22,13 @@ def compile_lesson(source,topic):
                 if ident in ids:raise ValueError('Повторная метка '+ident)
                 ids.add(ident)
         targets=[n.attrs.get('data-task') or n.attrs.get('data-claim') for n in walk if n.attrs.get('data-task') or n.attrs.get('data-claim')]
+        claims={n.attrs['data-claim'] for n in walk if 'data-claim' in n.attrs}
         linked={n.attrs.get('data-for') for n in walk if n.tag=='details' and n.attrs.get('data-kind')!='given'}
         if len(set(targets))!=len(targets):raise ValueError('Повторный ключ задания или теоремы')
         for target in targets:
             if not target.startswith(topic['id']+'/'):raise ValueError('Ключ должен начинаться с '+topic['id']+'/')
-            if target not in linked:raise ValueError('Нет решения/доказательства для '+target)
+            if target not in linked and (target in claims or not allow_missing_solutions):
+                raise ValueError('Нет решения/доказательства для '+target)
         out[key]='\n'.join(n.render() for n in nodes)+'\n'
     return out
 
