@@ -103,6 +103,15 @@
       "y": 1220,
       "tocTheory": "headings",
       "allowMissingSolutions": true
+    },
+    {
+      "id": "arrangements",
+      "title": "Размещения",
+      "order": 11,
+      "x": 1050,
+      "y": 1220,
+      "tocTheory": "headings",
+      "allowMissingSolutions": true
     }
   ],
   "edges": [
@@ -153,6 +162,12 @@
     {
       "from": "combinatorics-rules",
       "to": "factorial-and-permutations",
+      "fromPort": "right",
+      "toPort": "left"
+    },
+    {
+      "from": "factorial-and-permutations",
+      "to": "arrangements",
       "fromPort": "right",
       "toPort": "left"
     }

@@ -456,5 +456,36 @@
         "heading": false
       }
     ]
+  },
+  {
+    "id": "arrangements",
+    "title": "Размещения",
+    "blocks": [
+      {
+        "id": "theory-subtopic-1",
+        "label": "Размещения с повторениями",
+        "heading": true
+      },
+      {
+        "id": "theory-block-2",
+        "label": "а) На каждом из шести мест есть ___ варианта. Всего чисел: ______",
+        "heading": false
+      },
+      {
+        "id": "theory-block-3",
+        "label": "б) Сколько вариантов на одном месте? ___. Сколько мест? ___",
+        "heading": false
+      },
+      {
+        "id": "theory-block-4",
+        "label": "Запишите число слов сначала произведением, затем степенью: ___ … ______",
+        "heading": false
+      },
+      {
+        "id": "theory-block-5",
+        "label": "Размещение с повторениями",
+        "heading": false
+      }
+    ]
   }
 ]
