@@ -513,5 +513,31 @@
         "heading": false
       }
     ]
+  },
+  {
+    "id": "combinations-2",
+    "title": "Сочетания-2",
+    "blocks": [
+      {
+        "id": "theory-block-1",
+        "label": "Определение",
+        "heading": false
+      },
+      {
+        "id": "theorem-theory-1",
+        "label": "Теорема",
+        "heading": false
+      },
+      {
+        "id": "theory-subtopic-1",
+        "label": "Треугольник Паскаля",
+        "heading": true
+      },
+      {
+        "id": "theory-block-4",
+        "label": "Треугольник Паскаля, строки с 0 по 8",
+        "heading": false
+      }
+    ]
   }
 ]

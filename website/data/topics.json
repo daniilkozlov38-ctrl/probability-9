@@ -120,6 +120,14 @@
       "x": 1640,
       "y": 890,
       "allowMissingSolutions": true
+    },
+    {
+      "id": "combinations-2",
+      "title": "Сочетания-2",
+      "order": 13,
+      "x": 1640,
+      "y": 1140,
+      "allowMissingSolutions": true
     }
   ],
   "edges": [
@@ -184,6 +192,12 @@
       "toPort": "top",
       "from": "arrangements",
       "to": "combinations-without-repetition"
+    },
+    {
+      "from": "combinations-without-repetition",
+      "to": "combinations-2",
+      "fromPort": "bottom",
+      "toPort": "top"
     }
   ]
 }
