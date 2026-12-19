@@ -118,8 +118,7 @@
       "title": "Сочетания без повторений",
       "order": 12,
       "x": 1640,
-      "y": 890,
-      "allowMissingSolutions": true
+      "y": 890
     },
     {
       "id": "combinations-2",
